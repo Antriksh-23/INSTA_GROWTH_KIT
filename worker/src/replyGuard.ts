@@ -41,6 +41,19 @@ export interface ReplyGuardOptions {
 }
 
 /**
+ * Records a comment ID in KV so duplicate replies are prevented for 30 days.
+ */
+export async function recordSentReply(
+  commentId: string,
+  env: Env,
+  now: Date = new Date(),
+): Promise<void> {
+  await env.REPLY_STORE.put(`sent_replies:${commentId}`, now.toISOString(), {
+    expirationTtl: 30 * 24 * 60 * 60,
+  });
+}
+
+/**
  * Checks if a classified comment is eligible for an automated private reply.
  */
 export async function checkReplyEligibility(
@@ -140,10 +153,7 @@ export async function checkReplyEligibility(
 
   // ── All 5 gates passed: eligible for reply ───────────────────────────
   if (shouldRecord) {
-    // Record to sent_replies in KV with a 30-day TTL (2,592,000 seconds)
-    await env.REPLY_STORE.put(sentKey, now.toISOString(), {
-      expirationTtl: 30 * 24 * 60 * 60,
-    });
+    await recordSentReply(commentId, env, now);
   }
 
   return {

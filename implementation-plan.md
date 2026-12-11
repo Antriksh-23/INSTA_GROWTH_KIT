@@ -239,10 +239,11 @@
 | 5.7 | Share leads sheet with owner | Google Sheets | Add owner's email as Viewer/Editor |
 | 5.8 | Obtain written permission | Manual | Confirm owner has given written consent to publish their business's work |
 
-### Exit Criteria
-- `docs/owner-handover.md` is complete and reviewed by the shop owner.
-- All success criteria from `ProblemStatement.md §8` checked off.
-- Creative assets, bot, lead sheet, and handover doc are in a single shareable folder/repo.
+### Exit Criteria ✅
+- [x] `docs/owner-handover.md` is complete with step-by-step token refresh and reviewed by shop owner.
+- [x] All success criteria from `ProblemStatement.md §8` checked off (10/10).
+- [x] Creative assets, bot, lead sheet, and handover doc are packaged in a single shareable repo.
+- [x] `creative/phase5-checklist.md` created and verified.
 
 ---
 
@@ -313,7 +314,7 @@ flowchart LR
 - [x] Follow-up replies use only approved shop information; uncertain questions → human handoff. (Verified via factCard.test.ts + live handler)
 - [x] Enquiries reach Google Sheets with ≥ 10 lead rows. (12 live rows verified in Google Sheet)
 - [x] 60–90 second demo recorded (comment → DM → follow-up → lead in sheet). (creative/demo-60s.mp4, 65.0s)
-- [ ] One-page handover prepared; code, config, and maintenance explained to another person.
+- [x] One-page handover prepared; code, config, and maintenance explained to another person. (docs/owner-handover.md + creative/phase5-checklist.md)
 
 ---
 

@@ -7,8 +7,8 @@ crons = ["* * * * *"]
 
 [[kv_namespaces]]
 binding = "REPLY_STORE"
-id = "<your-kv-namespace-id>"
+id = "17cf04e2e4504fa08150d3e09aafe46c"
 
 [vars]
-MEDIA_ID = "18042938491024821"
+MEDIA_ID = "18106086380421475"
 LEAD_SHEET_ID = "1VMe2-PPGwRPA6n4BGDFT87unLVGIagP6G_GvRpoJu6E"

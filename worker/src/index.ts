@@ -18,7 +18,7 @@
 import type { Comment, ClassifiedComment, Env, LeadRow } from './types';
 import { fetchNewComments } from './commentFetcher';
 import { classifyComment } from './commentClassifier';
-import { checkReplyEligibility } from './replyGuard';
+import { checkReplyEligibility, recordSentReply } from './replyGuard';
 import { sendPrivateReply, sendDM } from './instagramClient';
 import { appendLead } from './leadLogger';
 import { handleFollowUp } from './followUpHandler';
@@ -83,8 +83,11 @@ export async function processCommentsPipeline(
     // 1. Classify intent
     const classified = await classifyComment(comment, env);
 
-    // 2. 5-step reply guard check
-    const guardResult = await checkReplyEligibility(classified, env, { now: options?.now });
+    // 2. 5-step reply guard check (record in KV only after send succeeds)
+    const guardResult = await checkReplyEligibility(classified, env, {
+      now: options?.now,
+      recordReply: false,
+    });
 
     results.push({
       commentId: comment.comment_id,
@@ -99,6 +102,7 @@ export async function processCommentsPipeline(
 
       try {
         await sendReply(comment.comment_id, replyMessage, env);
+        await recordSentReply(comment.comment_id || comment.id, env, options?.now);
         repliesSent++;
         console.log(`[Reply Sent] Sent private reply to @${comment.from_username} (ID: ${comment.comment_id})`);
 
@@ -208,6 +212,9 @@ export default {
         for (const entry of entries) {
           const messaging = entry?.messaging || [];
           for (const msgEvent of messaging) {
+            if (msgEvent?.message?.is_echo) {
+              continue;
+            }
             const senderId = msgEvent?.sender?.id;
             const senderUsername = msgEvent?.sender?.username || `user_${senderId}`;
             const messageText = msgEvent?.message?.text;
@@ -259,7 +266,7 @@ export default {
       if (request.method === 'POST') {
         try {
           body = await request.json();
-        } catch {}
+        } catch { }
       } else {
         body = {
           senderId: url.searchParams.get('senderId'),

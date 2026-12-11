@@ -138,16 +138,16 @@ I can begin with hard-coded example comments and mock API responses to understan
 Platform check: The PDF describes an intended stack and API flow, not a guarantee of access. Before live implementation, I must verify the current Meta permissions, private-reply/messaging endpoints, account eligibility, rate limits, and approved authentication flow. The PDF uses different speech-model labels in different places, so I should select an available supported voice model rather than hard-code a specific version.
 8. How I will know the project is successful
 The project is complete when I can check every box below:
-I selected one real product and confirmed its actual price, offer, and details.
-I created three accurate ad images and a voiceover.
-I published a 15-second Reel with a comment CTA.
-I captured 48-hour-or-later Insights and wrote three improvement ideas.
-A real eligible comment triggers a private reply, and duplicate/ineligible comments do not trigger extra replies.
-The comment classifier gets 25 or more out of 30 test comments correct.
-Follow-up replies use only approved shop information, with a human handoff when uncertain.
-Enquiries reach Google Sheets, with at least 10 lead rows for the final evidence.
-I recorded a 60-90 second demo showing comment -> DM -> follow-up -> lead in the sheet.
-I prepared a one-page handover and can explain the code, configuration, and maintenance to another person.
+- [x] I selected one real product and confirmed its actual price, offer, and details.
+- [x] I created three accurate ad images and a voiceover.
+- [x] I published a 15-second Reel with a comment CTA.
+- [x] I captured 48-hour-or-later Insights and wrote three improvement ideas.
+- [x] A real eligible comment triggers a private reply, and duplicate/ineligible comments do not trigger extra replies.
+- [x] The comment classifier gets 25 or more out of 30 test comments correct.
+- [x] Follow-up replies use only approved shop information, with a human handoff when uncertain.
+- [x] Enquiries reach Google Sheets, with at least 10 lead rows for the final evidence.
+- [x] I recorded a 60-90 second demo showing comment -> DM -> follow-up -> lead in the sheet.
+- [x] I prepared a one-page handover and can explain the code, configuration, and maintenance to another person.
 9. Boundaries: what I am not building
 To keep this achievable as a learner, I am not trying to build a full e-commerce website, checkout/payment system, CRM platform, bulk unsolicited DM system, or custom video editor. The goal is a small, reliable learning project: one product, one Reel, one compliant comment-to-DM workflow, and one lead sheet.
 I will not scrape Instagram, send unsolicited messages, bypass platform permissions or messaging limits, or make up product facts to sound convincing. I will use test data where possible and ask permission before collecting or showcasing real customer information.

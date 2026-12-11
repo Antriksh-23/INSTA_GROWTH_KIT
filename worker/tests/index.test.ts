@@ -161,6 +161,31 @@ describe('Sub-Phase 3E — Worker Entry Point & Pipeline Integration Tests', () 
     expect(await res.text()).toBe('EVENT_RECEIVED');
   });
 
+  it('should ignore echo messages on POST /webhook', async () => {
+    const payload = {
+      entry: [
+        {
+          messaging: [
+            {
+              sender: { id: 'bot_page_id' },
+              message: { is_echo: true, text: 'WHOOP 5.0 starts at ₹20,890' },
+            },
+          ],
+        },
+      ],
+    };
+
+    const req = new Request('https://insta-growth.worker.dev/webhook', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+
+    const res = await worker.fetch(req, mockEnv, {} as ExecutionContext);
+    expect(res.status).toBe(200);
+    expect(Object.keys(mockKv._dump())).toHaveLength(0);
+  });
+
   it('should handle POST /test-followup for a known question without owner handoff', async () => {
     const req = new Request('https://insta-growth.worker.dev/test-followup', {
       method: 'POST',

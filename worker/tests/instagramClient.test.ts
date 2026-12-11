@@ -157,10 +157,11 @@ describe('Sub-Phase 3A — instagramClient Unit Tests', () => {
 
     expect(mockFetch).toHaveBeenCalledTimes(1);
     const [url, init] = mockFetch.mock.calls[0];
-    expect(url).toContain('comm_999/private_replies');
+    expect(url).toContain('/me/messages');
     expect(init.method).toBe('POST');
     expect(JSON.parse(init.body)).toEqual({
-      message: 'WHOOP 5.0 starts at ₹20,890!',
+      recipient: { comment_id: 'comm_999' },
+      message: { text: 'WHOOP 5.0 starts at ₹20,890!' },
     });
     expect(init.headers.Authorization).toBe('Bearer valid_mock_token_12345');
   });

@@ -113,8 +113,8 @@ export async function getComments(
 }
 
 /**
- * Sends a single private reply to an eligible comment on a Reel.
- * Uses Meta Graph API POST /{comment-id}/private_replies
+ * Sends a single private reply to an eligible Instagram comment on a Reel.
+ * Uses Meta Graph API POST /me/messages with recipient.comment_id.
  */
 export async function sendPrivateReply(
   commentId: string,
@@ -132,7 +132,7 @@ export async function sendPrivateReply(
     throw new Error('INSTAGRAM_ACCESS_TOKEN is missing in environment.');
   }
 
-  const endpoint = `${GRAPH_API_BASE}/${commentId}/private_replies`;
+  const endpoint = `${GRAPH_API_BASE}/me/messages`;
 
   const response = await fetchWithRetry(
     endpoint,
@@ -142,7 +142,10 @@ export async function sendPrivateReply(
         Authorization: `Bearer ${env.INSTAGRAM_ACCESS_TOKEN}`,
         'Content-Type': 'application/json',
       },
-      body: JSON.stringify({ message }),
+      body: JSON.stringify({
+        recipient: { comment_id: commentId },
+        message: { text: message },
+      }),
     },
     options,
   );

@@ -69,8 +69,59 @@ All answers given by the bot come from a single file: `worker/data/factCard.json
 |---|---|---|
 | **Daily / Weekly** | Review Leads Sheet | Open Google Sheet, filter for `Needs Owner = TRUE`, and reply to customer DMs. |
 | **Weekly** | Health & Error Check | Log into Cloudflare Dashboard → Workers & Pages → `insta-growth-kit` → Logs. Verify cron runs every 1 min. |
-| **Every 50–55 Days** | Refresh Instagram Access Token | Meta Long-Lived Page Access Tokens expire after 60 days. Generate a new token in Meta Developer Portal and update via: `npx wrangler secret put INSTAGRAM_ACCESS_TOKEN`. |
+| **Every 50–55 Days** | Refresh Instagram Access Token | Meta Long-Lived Page Access Tokens expire after 60 days. Follow the step-by-step procedure below. |
 | **As Needed** | Blocklist Abusive Users | Add abusive user IDs or handles to the `blocked_users` KV namespace in Cloudflare. |
+
+---
+
+## 4.1 Step-by-Step Instagram Long-Lived Token Refresh Procedure
+
+Meta Graph API Long-Lived Page Access Tokens expire after **60 days**. To prevent bot downtime, perform this refresh around Day 50:
+
+### Step 1: Open Meta Graph API Explorer
+1. Navigate to [Meta Graph API Explorer](https://developers.facebook.com/tools/explorer/).
+2. In the top-right corner, select your Meta App (`Insta Growth Kit`) and select your linked Facebook Page.
+3. Under **Permissions**, verify that these 4 permissions are active:
+   - `instagram_basic`
+   - `instagram_manage_comments`
+   - `instagram_manage_messages`
+   - `pages_read_engagement`
+4. Click **Generate Access Token** and approve the Facebook permissions prompt. This generates a short-lived (~1 hour) User Token.
+
+### Step 2: Exchange for a Long-Lived (60-Day) Page Token
+Run the following curl command in your terminal (or use the Graph API Explorer Access Token Tool):
+
+```bash
+curl -X GET "https://graph.facebook.com/v18.0/oauth/access_token\
+?grant_type=fb_exchange_token\
+&client_id=<YOUR_META_APP_ID>\
+&client_secret=<YOUR_META_APP_SECRET>\
+&fb_exchange_token=<SHORT_LIVED_TOKEN>"
+```
+
+From the JSON response, copy the `access_token` (long-lived user token), then query:
+```bash
+curl -X GET "https://graph.facebook.com/v18.0/me/accounts?access_token=<LONG_LIVED_USER_TOKEN>"
+```
+Find your connected Instagram Page and copy its `access_token`. This token is valid for 60 days without requiring user login.
+
+### Step 3: Update Cloudflare Worker Secret
+Update the secret in your deployed Cloudflare Worker:
+
+```bash
+cd worker
+npx wrangler secret put INSTAGRAM_ACCESS_TOKEN
+# When prompted, paste the new token and hit Enter.
+```
+*Alternatively, log into Cloudflare Dashboard → Workers & Pages → `insta-growth-kit` → Settings → Variables and Secrets → edit `INSTAGRAM_ACCESS_TOKEN`.*
+
+### Step 4: Verify Bot Health
+1. Open your worker health check URL in your browser:
+   ```text
+   https://insta-growth-kit.<your-subdomain>.workers.dev/health
+   ```
+2. Confirm the JSON returns `{"status":"ok"}`.
+3. Test a comment on your Reel or trigger `POST /test-cron` to confirm comments are fetched cleanly with HTTP 200.
 
 ---
 
