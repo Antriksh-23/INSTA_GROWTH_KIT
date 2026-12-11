@@ -62,8 +62,9 @@
   - **12 rows successfully appended** to sheet `1VMe2-PPGwRPA6n4BGDFT87unLVGIagP6G_GvRpoJu6E` with all 9 columns populated.
   - Rows 8 and 12 correctly flagged with `Needs Owner = TRUE` for owner intervention.
   - High-resolution verification graphic generated: [`creative/phase4-leads-proof.png`](./phase4-leads-proof.png) (1600×1200 PNG).
-- [x] **4C.3 60–90 Second End-to-End Demo Video:**
+- [x] **4C.3 60–90 Second End-to-End Demo Video & Live DM Screenshots:**
   - Generated video file: [`creative/demo-60s.mp4`](./demo-60s.mp4) (65.0s, 1080×1920 MP4, H.264 / AAC).
+  - Live Instagram DM screenshots: [`creative/live-dm-question-proof.png`](./live-dm-question-proof.png) (`Is COD available?`) and [`creative/live-dm-reply-handoff-proof.png`](./live-dm-reply-handoff-proof.png) (grounded COD reply + owner handoff).
   - Walkthrough covers all 5 stages:
     1. 15-sec Reel ad with "Comment PRICE" CTA
     2. Customer comments "PRICE please" → Bot cron trigger & classification

@@ -118,7 +118,7 @@ npx wrangler secret put INSTAGRAM_ACCESS_TOKEN
 ### Step 4: Verify Bot Health
 1. Open your worker health check URL in your browser:
    ```text
-   https://insta-growth-kit.<your-subdomain>.workers.dev/health
+   https://insta-growth-kit.shop-dm-kit.workers.dev/health
    ```
 2. Confirm the JSON returns `{"status":"ok"}`.
 3. Test a comment on your Reel or trigger `POST /test-cron` to confirm comments are fetched cleanly with HTTP 200.

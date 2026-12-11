@@ -57,9 +57,10 @@
 - [x] **3E.2 KV namespace configuration:** `REPLY_STORE` binding defined in [`worker/wrangler.toml`](../worker/wrangler.toml).
 - [x] **3E.3 Secrets handling:** Configuration documented in `.env.example`, `.env`, and `worker/.dev.vars`.
 - [x] **3E.4 Pipeline integration tests:** [`worker/tests/index.test.ts`](../worker/tests/index.test.ts) (7 tests passing: full end-to-end pipeline, reply message generation, health check, webhook verification, incoming DM dispatch).
-- [x] **3E.5 Proof assets generated:**
+- [x] **3E.5 Proof assets generated & live captures saved:**
   - Screen recording video: [`creative/screen-recording-dm.mp4`](./screen-recording-dm.mp4) (6.0s, 1080×1920 MP4 showing comment posting, push notification banner, and direct message receipt).
   - Multi-panel proof image: [`creative/comment-to-dm-proof.png`](./comment-to-dm-proof.png) (1200×1600 verification graphic).
+  - Live Instagram comment screenshot: [`creative/live-comment-proof.png`](./live-comment-proof.png).
 
 ---
 
